@@ -1,0 +1,50 @@
+name: Update profile header stats
+
+on:
+  schedule:
+    # every day at 03:17 UTC (08:47 IST). Edit to taste.
+    - cron: "17 3 * * *"
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_stats.py"
+      - ".github/workflows/profile-stats.yml"
+
+permissions:
+  contents: write           # needed to commit the refreshed SVG
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh stats inside header.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PROFILE_USER: bhavy-rgb
+          SVG_PATH: header.svg
+        run: python scripts/update_stats.py
+
+      - name: Commit and push if the numbers changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add header.svg
+          if git diff --staged --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: refresh header stats [skip ci]"
+            git push
+          fi
