@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh stats inside header.svg
+      - name: Refresh the three cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PROFILE_USER: bhavy-rgb
@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add header.svg
+          git add header.svg activity.svg skills.svg
           if git diff --staged --quiet; then
             echo "No changes."
           else
