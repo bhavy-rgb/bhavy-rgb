@@ -197,3 +197,44 @@ def build_contact_svg(data):
     s.append('</g>')
     s.append('</svg>')
     return "\n".join(s)
+
+
+WHOAMI_W, WHOAMI_H = 1200, 216
+
+
+def build_whoami_svg(data):
+    """The `$ whoami` block as a card: prompt line, two output lines, live caret."""
+    w, h = WHOAMI_W, WHOAMI_H
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+         '<title id="t">ARISE - whoami</title>',
+         '<desc id="d">Terminal block: whoami output with role, focus and location.</desc>',
+         defs(seed=3311), chrome(w, h)]
+
+    s.append(f'<g>{fade(0.1, 0.7)}')
+    s.append(text(70, 50, "[SESSION]  ·  WHOAMI", size=12, fill=SOFT, ls=3.2))
+    s.append(text(1130, 50, data["summary"], size=11, fill=FAINT, ls=2, anchor="end"))
+    s.append('</g>')
+    s.append(f'<line x1="70" y1="66" x2="1130" y2="66" stroke="{RULE}" stroke-width="1">'
+             + fade(0.25) + '</line>')
+
+    s.append(f'<g>{fade(0.4, 0.6)}')
+    s.append(text(70, 110, "$", size=13, fill=FAINT, ls=0.8))
+    s.append(text(88, 110, "whoami", size=13, fill=INK, ls=0.8))
+    caret_x = 88 + 6 * (13 * 0.6 + 0.8) + 6
+    s.append(f'<rect x="{caret_x:.0f}" y="99" width="9" height="15" fill="{INK}" opacity="1">'
+             + anim("opacity", values="1;0;1", dur="1.1s", begin="0.9s",
+                    repeat="indefinite", freeze=False) + '</rect>')
+    s.append('</g>')
+
+    s.append(f'<g>{fade(0.75, 0.6)}')
+    s.append(text(88, 144, data["name"], size=13.5, fill=INK, weight="bold", ls=1.4))
+    name_w = len(data["name"]) * (13.5 * 0.6 + 1.4)
+    s.append(text(88 + name_w + 16, 144, data["focus"], size=13, fill=SOFT, ls=0.4))
+    s.append('</g>')
+
+    s.append(f'<g>{fade(0.95, 0.6)}')
+    s.append(text(88, 172, data["location"], size=11.5, fill=DIM, ls=1.2))
+    s.append('</g>')
+    s.append('</svg>')
+    return "\n".join(s)
