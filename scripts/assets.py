@@ -148,3 +148,52 @@ def build_projects_svg(data):
     s.append('</g>')
     s.append('</svg>')
     return "\n".join(s)
+
+
+CONTACT_W, CONTACT_H = 1200, 240
+
+
+def build_contact_svg(data):
+    """Three contact tiles. The marks are typographic, not the official logos:
+    a framed monogram in the same monospace as everything else."""
+    w, h = CONTACT_W, CONTACT_H
+    links = data["links"]
+    col = (1130 - 70) / len(links)
+
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+         '<title id="t">ARISE - contact</title>',
+         '<desc id="d">GitHub, LinkedIn and Gmail contact tiles.</desc>',
+         defs(seed=90210), chrome(w, h)]
+
+    s.append(f'<g>{fade(0.1, 0.7)}')
+    s.append(text(70, 50, "[CONTACT]  ·  WHERE TO FIND ME", size=12, fill=SOFT, ls=3.2))
+    s.append(text(1130, 50, data["summary"], size=11, fill=FAINT, ls=2, anchor="end"))
+    s.append('</g>')
+    s.append(f'<line x1="70" y1="66" x2="1130" y2="66" stroke="{RULE}" stroke-width="1">'
+             + fade(0.25) + '</line>')
+
+    for i, link in enumerate(links):
+        x = 70 + i * col
+        s.append(f'<g>{fade(0.35 + i * 0.12, 0.7)}')
+        s.append(f'<rect x="{x}" y="100" width="46" height="46" rx="10" fill="none" '
+                 f'stroke="#ffffff" stroke-width="1.4" opacity="0.38"/>')
+        s.append(f'<rect x="{x + 5}" y="105" width="36" height="36" rx="7" '
+                 f'fill="url(#dots)" opacity="0.30"/>')
+        s.append(text(x + 23, 129, link["mark"], size=15, fill=INK, ls=1.2,
+                      anchor="middle", weight="bold"))
+        s.append(text(x + 62, 118, link["label"], size=12, fill=SOFT, ls=2.6))
+        s.append(text(x + 62, 138, link["handle"], size=11, fill=DIM, ls=0.6))
+        if i:
+            s.append(f'<line x1="{x - 24}" y1="96" x2="{x - 24}" y2="150" '
+                     f'stroke="{RULE}" stroke-width="1" opacity="0.7"/>')
+        s.append('</g>')
+
+    s.append(f'<line x1="70" y1="190" x2="1130" y2="190" stroke="{RULE}" stroke-width="1">'
+             + fade(0.8) + '</line>')
+    s.append(f'<g>{fade(0.9)}')
+    s.append(text(70, 212, data["footer_left"], size=10, fill=FAINT, ls=1.8))
+    s.append(text(1130, 212, data["footer_right"], size=10, fill=FAINT, ls=1.8, anchor="end"))
+    s.append('</g>')
+    s.append('</svg>')
+    return "\n".join(s)
