@@ -4,6 +4,18 @@
 
 </div>
 
+<div align="center">
+
+<img src="./activity.svg" alt="Contribution log - last twelve months" width="1200" />
+
+</div>
+
+<div align="center">
+
+<img src="./skills.svg" alt="Project skills - language breakdown" width="1200" />
+
+</div>
+
 <br />
 
 ```console
@@ -31,5 +43,5 @@ Anand, Gujarat, India
 <br />
 
 <div align="center">
-  <sub>header stats refresh every day at 08:47 IST · built with hand-written SVG, no libraries</sub>
+  <sub>all three cards rebuild themselves every day at 08:47 IST · hand-written SVG, no libraries, no JavaScript</sub>
 </div>
