@@ -25,13 +25,15 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from assets import build_activity_svg, build_skills_svg  # noqa: E402
+from assets import (build_activity_svg, build_skills_svg,   # noqa: E402
+                    build_projects_svg)
 
 USER = os.environ.get("GH_PROFILE_USER", "bhavy-rgb").strip()
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 HEADER = os.environ.get("HEADER_SVG", "header.svg")
 ACTIVITY = os.environ.get("ACTIVITY_SVG", "activity.svg")
 SKILLS = os.environ.get("SKILLS_SVG", "skills.svg")
+PROJECTS = os.environ.get("PROJECTS_SVG", "projects.svg")
 
 REST = "https://api.github.com"
 GRAPHQL = "https://api.github.com/graphql"
@@ -133,6 +135,47 @@ def fetch_languages(repos):
     return [(name, size / grand) for name, size in ranked], counted
 
 
+def rel_time(stamp):
+    """'2026-12-16T05:14:01Z' -> '1D AGO' / '3W AGO' / '2M AGO'."""
+    if not stamp:
+        return "—"
+    try:
+        when = dt.datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return "—"
+    days = max(0, (dt.datetime.now(dt.timezone.utc) - when).days)
+    if days == 0:
+        return "TODAY"
+    if days < 14:
+        return f"{days}D AGO"
+    if days < 60:
+        return f"{days // 7}W AGO"
+    if days < 730:
+        return f"{days // 30}M AGO"
+    return f"{days // 365}Y AGO"
+
+
+def _stamp(repo):
+    try:
+        return dt.datetime.strptime(repo.get("pushed_at") or "",
+                                    "%Y-%m-%dT%H:%M:%SZ").timestamp()
+    except ValueError:
+        return 0.0
+
+
+def repo_rows(repos):
+    """Newest first, forks last, descriptions trimmed to one line."""
+    rows = []
+    own = [r for r in repos if r.get("name") != USER]
+    for r in sorted(own, key=lambda r: (bool(r.get("fork")), -_stamp(r))):
+        desc = " ".join((r.get("description") or "").split())
+        if len(desc) > 96:
+            desc = desc[:93].rstrip() + "..."
+        rows.append({"name": r["name"], "desc": desc, "lang": r.get("language"),
+                     "fork": bool(r.get("fork")), "updated": rel_time(r.get("pushed_at"))})
+    return rows
+
+
 # ------------------------------------------------------------------ patching
 def set_stat(svg, stat_id, value):
     pattern = re.compile(r'(<text[^>]*id="%s"[^>]*>)(.*?)(</text>)' % re.escape(stat_id), re.S)
@@ -204,6 +247,18 @@ def main():
         write_if_changed(ACTIVITY, activity)
     else:
         print(f"{ACTIVITY}: left untouched (no calendar data)")
+
+    # ---- projects card
+    if repos:
+        rows = repo_rows(repos)
+        star_word = "STAR" if stars == 1 else "STARS"
+        projects = build_projects_svg({
+            "repos": rows,
+            "summary": f"{len(repos)} REPOS  ·  {fmt(stars)} {star_word}  ·  BY RECENT PUSH",
+            "footer_left": "github.com/bhavy-rgb   ·   linkedin.com/in/bhavy-patel-064a61399",
+            "footer_right": dt.datetime.now(dt.timezone.utc).strftime("SYNCED %d %b %Y").upper(),
+        })
+        write_if_changed(PROJECTS, projects)
 
     # ---- skills card
     try:
