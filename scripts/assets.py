@@ -86,3 +86,65 @@ def build_skills_svg(data):
     s.append('</g>')
     s.append('</svg>')
     return "\n".join(s)
+
+
+PROJECTS_W = 1200
+
+
+def build_projects_svg(data):
+    """Repo list card. Rows with a description get a second line; the rest stay
+    compact, so the card never fills up with 'no description yet'."""
+    repos = data["repos"]
+    w = PROJECTS_W
+    t, n = 100, len(repos)
+    rules = []
+    for i, r in enumerate(repos):
+        step = 54 if r.get("desc") else 36
+        if i < n - 1:
+            rules.append(t + step - 10)
+        t += step
+    h = t + 44
+    footer_y = h - 16
+
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+         '<title id="t">ARISE - projects</title>',
+         '<desc id="d">Public repositories with language and last push.</desc>',
+         defs(seed=4410), chrome(w, h)]
+
+    s.append(f'<g>{fade(0.1, 0.7)}')
+    s.append(text(70, 50, "[PROJECTS]  ·  PUBLIC REPOSITORIES", size=12, fill=SOFT, ls=3.2))
+    s.append(text(1130, 50, data["summary"], size=11, fill=FAINT, ls=2, anchor="end"))
+    s.append('</g>')
+    s.append(f'<line x1="70" y1="66" x2="1130" y2="66" stroke="{RULE}" stroke-width="1">'
+             + fade(0.25) + '</line>')
+
+    t = 100
+    for i, r in enumerate(repos):
+        s.append(f'<g>{fade(0.3 + i * 0.07, 0.6)}')
+        s.append(text(70, t, f"[{i + 1:02d}]", size=11, fill=FAINT, ls=1))
+        s.append(text(120, t, r["name"].upper(), size=13, fill=INK, weight="bold", ls=1.4))
+        if r.get("fork"):
+            s.append(text(144 + len(r["name"]) * 9.2, t, "FORK", size=8, fill=FAINT, ls=1.8))
+        lead_x = 120 + len(r["name"]) * 9.2 + (34 if r.get("fork") else 0)
+        s.append(f'<line x1="{lead_x:.0f}" y1="{t - 4}" x2="800" y2="{t - 4}" '
+                 f'stroke="#ffffff" stroke-width="1" stroke-dasharray="1 5" opacity="0.38"/>')
+        s.append(text(900, t, (r["lang"] or "—").upper(), size=10, fill=SOFT, ls=1.6, anchor="end"))
+        s.append(text(1130, t, r["updated"], size=10, fill=FAINT, ls=1.4, anchor="end"))
+        if r.get("desc"):
+            s.append(text(120, t + 18, r["desc"], size=10.5, fill=DIM, ls=0.3))
+        s.append('</g>')
+        t += 54 if r.get("desc") else 36
+
+    for ry in rules:
+        s.append(f'<line x1="120" y1="{ry}" x2="1130" y2="{ry}" stroke="{RULE}" '
+                 f'stroke-width="1" opacity="0.55"/>')
+
+    s.append(f'<line x1="70" y1="{h - 38}" x2="1130" y2="{h - 38}" stroke="{RULE}" '
+             f'stroke-width="1">' + fade(0.4 + n * 0.07) + '</line>')
+    s.append(f'<g>{fade(0.5 + n * 0.07)}')
+    s.append(text(70, footer_y, data["footer_left"], size=10, fill=FAINT, ls=1.6))
+    s.append(text(1130, footer_y, data["footer_right"], size=10, fill=FAINT, ls=1.6, anchor="end"))
+    s.append('</g>')
+    s.append('</svg>')
+    return "\n".join(s)
