@@ -6,6 +6,12 @@
 
 <div align="center">
 
+<img src="./whoami.svg" alt="whoami - role, focus and location" width="1200" />
+
+</div>
+
+<div align="center">
+
 <img src="./activity.svg" alt="Contribution log - last twelve months" width="1200" />
 
 </div>
@@ -21,14 +27,6 @@
 <img src="./projects.svg" alt="Public repositories" width="1200" />
 
 </div>
-
-<br />
-
-```console
-$ whoami
-ARISE  ·  full stack web  ·  DSA  ·  basic machine learning
-Anand, Gujarat, India
-```
 
 <div align="center">
 
