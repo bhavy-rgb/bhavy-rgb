@@ -30,14 +30,22 @@ ARISE  ·  full stack web  ·  DSA  ·  basic machine learning
 Anand, Gujarat, India
 ```
 
-### `$ cat ~/.contact`
+<div align="center">
 
-- GitHub — [@bhavy-rgb](https://github.com/bhavy-rgb)
-- LinkedIn — [bhavy-patel-064a61399](https://www.linkedin.com/in/bhavy-patel-064a61399)
-- Mail — [bhavy3728@gmail.com](mailto:bhavy3728@gmail.com)
+<img src="./contact.svg" alt="Contact - GitHub, LinkedIn, Gmail" width="1200" />
+
+</div>
+
+<div align="center">
+  <sub>
+    <a href="https://github.com/bhavy-rgb">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/bhavy-patel-064a61399">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:bhavy3728@gmail.com">Gmail</a>
+  </sub>
+</div>
 
 <br />
 
 <div align="center">
-  <sub>all four cards rebuild themselves every day at 08:47 IST · hand-written SVG, no libraries, no JavaScript</sub>
+  <sub>cards rebuild themselves every day at 08:47 IST · hand-written SVG, no libraries, no JavaScript</sub>
 </div>
