@@ -35,11 +35,13 @@
 </div>
 
 <div align="center">
-  <sub>
-    <a href="https://github.com/bhavy-rgb">GitHub</a> &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/bhavy-patel-064a61399">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="mailto:bhavy3728@gmail.com">Gmail</a>
-  </sub>
+
+<a href="https://github.com/bhavy-rgb"><img src="./icon-github.svg" width="56" height="56" alt="GitHub - bhavy-rgb" /></a>
+&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/bhavy-patel-064a61399"><img src="./icon-linkedin.svg" width="56" height="56" alt="LinkedIn - Bhavy Patel" /></a>
+&nbsp;&nbsp;
+<a href="mailto:bhavy3728@gmail.com"><img src="./icon-gmail.svg" width="56" height="56" alt="Gmail - bhavy3728@gmail.com" /></a>
+
 </div>
 
 <br />
