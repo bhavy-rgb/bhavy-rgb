@@ -238,3 +238,21 @@ def build_whoami_svg(data):
     s.append('</g>')
     s.append('</svg>')
     return "\n".join(s)
+
+
+ICON_SIZE = 64
+
+
+def build_icon_svg(mark):
+    """Standalone 64x64 badge, meant to be wrapped in an <a> in the README.
+    An SVG used as an <img> cannot hold its own links, so each icon is its own
+    file and the link lives in the README."""
+    n = ICON_SIZE
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{n}" height="{n}" '
+        f'viewBox="0 0 {n} {n}" role="img">'
+        f'<rect x="0.75" y="0.75" width="{n - 1.5}" height="{n - 1.5}" rx="14" fill="#000000"/>'
+        f'<rect x="0.75" y="0.75" width="{n - 1.5}" height="{n - 1.5}" rx="14" fill="none" '
+        f'stroke="#4a4a4a" stroke-width="1.5"/>'
+        + text(n / 2, 41, mark, size=22, fill=INK, ls=1, anchor="middle", weight="bold")
+        + '</svg>')
